@@ -40,12 +40,15 @@ export const ContextProvider = (props: ContextProviderProps) => {
   const [cartModalOpen, setCartModalOpen] = useState<boolean>(false);
 
   const addToCart = useCallback((itemId: number, quantity: number = 1) => {
-    setcart((prev) => ({ ...prev, [itemId]: prev[itemId] + quantity }));
+    setcart((prev) => ({ ...prev, [itemId]: (prev[itemId] ?? 0) + quantity }));
     setCartModalOpen(true);
   }, []);
 
   const removeFromCart = useCallback((itemId: number) => {
-    setcart((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }));
+    setcart((prev) => ({
+      ...prev,
+      [itemId]: Math.max(0, (prev[itemId] ?? 0) - 1),
+    }));
   }, []);
 
   const addToWishlist = useCallback((itemId: number) => {
